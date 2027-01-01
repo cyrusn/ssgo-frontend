@@ -40,6 +40,8 @@ Once the program server started, STUDENT, TEACHER and ADMIN user can login to sy
 
 ## Project setup
 
+Use Node.js 20.19+ on Node 20, 22.13+ on Node 22, or Node 24 and later.
+
 ```
 npm install
 ```

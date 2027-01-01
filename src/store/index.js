@@ -6,6 +6,7 @@ import subject from "@/store/modules/subject";
 
 import { checkError, alertMessage } from "@/store/helpers";
 import _ from "lodash";
+import { Buffer } from "buffer";
 
 // https://stackoverflow.com/questions/38552003/how-to-decode-jwt-token-in-javascript-without-using-a-library#answer-38552302
 function parseJWT(jwt) {
