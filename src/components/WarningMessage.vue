@@ -6,7 +6,7 @@
   >
     <div
       v-for="toast in toasts"
-      :key="toast.id"
+      :key="toast.name"
       :ref="toast.name"
       class="toast hide my-1 fs-5 w-100 bg-danger text-light "
       data-bs-autohide="false"
@@ -27,6 +27,11 @@ import combinations from '@/data/combination'
 import { mapState } from 'vuex'
 import { Toast } from 'bootstrap'
 import _ from 'lodash'
+
+function getToast (ref) {
+  const element = Array.isArray(ref) ? ref[0] : ref
+  return element ? Toast.getOrCreateInstance(element) : null
+}
 
 export default {
   created () {
@@ -67,39 +72,39 @@ export default {
     },
     prioritisedToast () {
       const { prioritisedLiveToast } = this.$refs
-      return new Toast(prioritisedLiveToast)
+      return getToast(prioritisedLiveToast)
     },
     signatureToast () {
       const { signatureLiveToast } = this.$refs
-      return new Toast(signatureLiveToast)
+      return getToast(signatureLiveToast)
     },
     confirmedToast () {
       const { confirmedLiveToast } = this.$refs
-      return new Toast(confirmedLiveToast)
+      return getToast(confirmedLiveToast)
     }
   },
   methods: {
     handleWarning () {
       const { prioritisedToast, signatureToast, confirmedToast } = this
       if (!this.isPrioritised) {
-        prioritisedToast.show()
+        prioritisedToast?.show()
         return
       }
 
       if (!this.isSigned) {
-        signatureToast.show()
+        signatureToast?.show()
         return
       }
 
       if (!this.isConfirmed) {
-        confirmedToast.show()
+        confirmedToast?.show()
       }
     },
     clearMessages () {
       const { prioritisedToast, signatureToast, confirmedToast } = this
       const toasts = [prioritisedToast, signatureToast, confirmedToast]
       toasts.forEach(toast => {
-        toast.hide()
+        toast?.hide()
       })
     }
   }
